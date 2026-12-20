@@ -37,7 +37,7 @@ public class ClientHandler implements Runnable{
             
             String handshake = in.readLine();
             
-            if (handshake == null | !handshake.startsWith("UDPPORT ")) {
+            if (handshake == null || !handshake.startsWith("UDPPORT ")) {
                 sendLine(out, "ERROR perquè se esperava UDPPORT <port>");
                 return;
             }
@@ -98,6 +98,8 @@ public class ClientHandler implements Runnable{
             System.out.println("[SERVER] Client desconnectat abruptament (" + ip + "): " + e.getMessage());
 
         } finally {
+            server.unregisterSocket(socket);
+
             if (registered && clientInfo != null) {
                 registry.eliminarClient(clientInfo);
                 int total = registry.getTotalClients();
@@ -109,7 +111,7 @@ public class ClientHandler implements Runnable{
                 socket.close();
 
             } catch (IOException e) {
-                
+                System.err.println("[SERVER] Error tancant el socket del client: " + e.getMessage());
             }
         }
     }

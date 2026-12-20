@@ -57,7 +57,7 @@ public class TcpClient {
                             text = "";
                         }
 
-                        command = "ECHO" + text;
+                        command = "ECHO " + text;
                         break;
 
                     case "3":
@@ -65,7 +65,7 @@ public class TcpClient {
                         break;
 
                     case "4":
-                        command = "BYTE";
+                        command = "BYE";
                         break;
 
                     case "5":
