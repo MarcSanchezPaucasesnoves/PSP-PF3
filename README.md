@@ -1,2 +1,2 @@
 ## PSP-PF3
-Programa fet per Marc Sánchez Alonso.
+Pràctica final 3 de PSP
